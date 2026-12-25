@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aakash Anand portfolio</title>
+<meta name="claude:search" content="Developer portfolio for a full-stack software engineer, styled like a code editor and terminal on a dark background with coral and teal accents. Visitors type commands into an interactive terminal, browse project case studies, an experience timeline shaped like a git log, skills, achievements and contact links. Also known as a personal website, resume site or dev portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f1117;--bg2:#151821;--card:#191d28;--line:#262b39;--ink:#eceef4;--mute:#9aa1b4;--coral:#ff6b57;--teal:#5fd4c0;--gold:#ffd166;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;--head:'Space Grotesk',Inter,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.05;margin:0;letter-spacing:-.01em}
+a{color:var(--teal)}
+:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+.band{padding-block:clamp(56px,8vw,112px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.kicker{font-family:var(--mono);color:var(--coral);font-size:15px;margin:0 0 12px}
+h2{font-size:clamp(32px,4.6vw,52px);margin-bottom:16px}
+.sub{color:var(--mute);max-width:62ch;margin:0 0 40px;font-size:17px}
+@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
+#boot{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;font-family:var(--mono);transition:opacity .5s,visibility .5s}
+#boot.done{opacity:0;visibility:hidden}
+#boot .bx{width:min(420px,86vw)}
+#boot p{margin:0 0 6px;font-size:14px;color:var(--mute)}#boot p b{color:var(--teal);font-weight:400}
+#boot .bar{height:3px;background:var(--line);border-radius:3px;margin-top:16px;overflow:hidden}
+#boot .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--coral),var(--gold));transition:width .25s}
+#boot .pct{font-size:13px;color:var(--coral);margin-top:8px;text-align:right}
+.cur,.ring{position:fixed;left:0;top:0;pointer-events:none;z-index:90;border-radius:50%;opacity:0}
+.cur{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--coral)}
+.ring{width:38px;height:38px;margin:-19px 0 0 -19px;border:1.5px solid rgba(255,107,87,.55);transition:width .25s,height .25s,margin .25s,background .25s,border-color .25s}
+.ring.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(255,107,87,.08);border-color:var(--gold)}
+body.cm-on .cur,body.cm-on .ring{opacity:1}
+.rv{opacity:.15;transform:translateY(36px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}#boot{display:none}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="boot" aria-hidden="true"><div class="bx"><p><b>$</b> npm run portfolio</p><p id="bl1">&gt; loading modules…</p><div class="bar"><i id="bbar"></i></div><div class="pct" id="bpct">0%</div></div></div>
+<div class="cur" id="cur"></div><div class="ring" id="ring"></div>
+
+<style>
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--coral),var(--gold));z-index:20}
+nav{position:sticky;top:0;z-index:10;background:rgba(15,17,23,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{font-family:var(--mono);font-weight:700;font-size:17px;color:var(--ink);text-decoration:none;margin-right:auto}
+.logo b{color:var(--coral)}.logo i{font-style:normal;color:var(--teal);animation:blink 1s steps(1) infinite}
+nav .nl{display:flex;gap:22px;align-items:center}
+nav .nl a{font-family:var(--mono);font-size:14px;color:var(--mute);text-decoration:none;padding:10px 0;transition:color .2s}
+nav .nl a:hover,nav .nl a.on{color:var(--ink)}
+nav .nl a span{color:var(--coral)}
+.rbtn{font-family:var(--mono);font-size:14px;color:var(--bg)!important;background:var(--coral);padding:10px 16px!important;border-radius:8px;font-weight:700}
+.rbtn:hover{background:var(--gold)}
+@media(max-width:760px){nav .nl a:not(.rbtn){display:none}}
+@keyframes blink{50%{opacity:0}}
+</style>
+<div id="prog"></div>
+<nav><div class="wrap"><a class="logo" href="#top"><b>~/</b>aakash<i>_</i></a><div class="nl"><a href="#about"><span>01.</span>about</a><a href="#work"><span>02.</span>experience</a><a href="#projects"><span>03.</span>projects</a><a href="#skills"><span>04.</span>skills</a><a href="#contact"><span>05.</span>contact</a><a class="rbtn" href="#" id="resumeBtn">resume.pdf ↓</a></div></div></nav>
+
+<style>
+.hero{position:relative;overflow:hidden;--mx:70%;--my:30%}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;opacity:.45;mask-image:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 75%)}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(520px circle at var(--mx) var(--my),rgba(255,107,87,.16),transparent 60%);pointer-events:none}
+.orb{position:absolute;border-radius:50%;pointer-events:none}
+.o1{width:420px;height:420px;right:-120px;top:-120px;background:radial-gradient(circle,rgba(95,212,192,.22),transparent 65%);animation:float 12s ease-in-out infinite}
+.o2{width:360px;height:360px;left:-140px;bottom:-140px;background:radial-gradient(circle,rgba(255,107,87,.18),transparent 65%);animation:float 14s ease-in-out infinite reverse}
+@keyframes float{50%{transform:translate(40px,30px)}}
+.hg{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,72px);align-items:center;min-height:min(78vh,760px)}
+@media(max-width:900px){.hg{grid-template-columns:minmax(0,1fr);min-height:0}}
+.status{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:13px;color:var(--teal);border:1px solid rgba(95,212,192,.35);background:rgba(95,212,192,.08);border-radius:999px;padding:6px 14px}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(95,212,192,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(95,212,192,0)}100%{box-shadow:0 0 0 0 rgba(95,212,192,0)}}
+.hi{font-family:var(--mono);color:var(--mute);margin:22px 0 6px;font-size:16px}
+.hero h1{font-size:clamp(46px,7.4vw,88px);line-height:.98;animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.role{font-family:var(--head);font-size:clamp(24px,3.4vw,38px);color:var(--mute);margin:14px 0 22px;min-height:1.3em;font-weight:500}
+.role b{color:var(--coral);font-weight:600}.role .car{display:inline-block;width:3px;height:.9em;background:var(--coral);vertical-align:-2px;margin-left:3px;animation:blink 1s steps(1) infinite}
+.bio{color:var(--mute);font-size:17px;max-width:54ch;margin:0;animation:rise .8s .15s cubic-bezier(.2,.7,.2,1) both}
+.bio strong{color:var(--ink);font-weight:500}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px;animation:rise .8s .3s cubic-bezier(.2,.7,.2,1) both}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:10px;font-family:var(--mono);font-size:15px;font-weight:500;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--card);transition:transform .2s,border-color .2s,background .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--coral)}
+.btn.p{background:var(--coral);border-color:var(--coral);color:var(--bg);font-weight:700}
+.btn.p:hover{background:var(--gold);border-color:var(--gold)}
+.soc{display:flex;gap:18px;margin-top:30px;font-family:var(--mono);font-size:14px;flex-wrap:wrap}
+.soc a{color:var(--mute);text-decoration:none;transition:color .2s}.soc a:hover{color:var(--teal)}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+/* terminal */
+.term{background:#0b0d12;border:1px solid var(--line);border-radius:14px;box-shadow:0 30px 80px -20px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.02) inset;overflow:hidden;animation:rise .9s .2s cubic-bezier(.2,.7,.2,1) both;transform-style:preserve-3d}
+.tbar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:#141720;border-bottom:1px solid var(--line)}
+.tbar i{width:12px;height:12px;border-radius:50%;display:block}
+.tbar span{flex:1;text-align:center;font-family:var(--mono);font-size:13px;color:var(--mute);margin-right:44px}
+.tbody{height:400px;overflow-y:auto;padding:18px;font-family:var(--mono);font-size:14px;line-height:1.7;cursor:text}
+.tbody p{margin:0;white-space:pre-wrap;word-break:break-word}
+.pr{color:var(--teal)}.pr b{color:var(--coral);font-weight:500}
+.c1{color:var(--coral)}.c2{color:var(--teal)}.c3{color:var(--gold)}.c4{color:var(--mute)}
+.tin{display:flex;gap:8px;align-items:center}
+.tin input{flex:1;background:none;border:0;color:var(--ink);font:inherit;font-size:16px;outline:none;padding:4px 0;caret-color:var(--coral)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:12px 18px;border-top:1px solid var(--line);background:#11141b}
+.chips button{font-family:var(--mono);font-size:13px;background:var(--card);color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:8px 12px;min-height:36px;cursor:pointer;transition:color .2s,border-color .2s}
+.chips button:hover{color:var(--coral);border-color:var(--coral)}
+#rain{position:absolute;inset:0;width:100%;height:100%;opacity:.35;pointer-events:none}
+.term{border:1.5px solid transparent;background:linear-gradient(#0b0d12,#0b0d12) padding-box,conic-gradient(from var(--a),var(--coral),transparent 25%,transparent 45%,var(--teal),transparent 70%,var(--coral)) border-box;animation:rise .9s .2s cubic-bezier(.2,.7,.2,1) both,spin 6s linear infinite;transition:transform .15s}
+@keyframes spin{to{--a:360deg}}
+.gl{position:relative;display:inline-block}
+.gl::before,.gl::after{content:attr(data-t);position:absolute;inset:0;pointer-events:none;opacity:0}
+.gl::before{color:var(--coral);animation:g1 4s infinite}
+.gl::after{color:var(--teal);animation:g2 4s infinite}
+.gl:hover::before,.gl:hover::after{animation-duration:.6s}
+@keyframes g1{0%,88%,100%{opacity:0;transform:none}90%{opacity:.8;transform:translate(-4px,2px);clip-path:inset(10% 0 55% 0)}93%{opacity:.8;transform:translate(3px,-2px);clip-path:inset(60% 0 8% 0)}96%{opacity:.8;transform:translate(-2px,0);clip-path:inset(35% 0 40% 0)}}
+@keyframes g2{0%,88%,100%{opacity:0;transform:none}91%{opacity:.8;transform:translate(4px,-1px);clip-path:inset(55% 0 15% 0)}94%{opacity:.8;transform:translate(-3px,2px);clip-path:inset(5% 0 70% 0)}97%{opacity:.8;transform:translate(2px,1px);clip-path:inset(40% 0 30% 0)}}
+.hand{display:inline-block;animation:wave 2.4s ease-in-out 1.2s infinite;transform-origin:70% 70%}
+@keyframes wave{0%,60%,100%{transform:none}10%,30%{transform:rotate(14deg)}20%{transform:rotate(-8deg)}40%{transform:rotate(-4deg)}50%{transform:rotate(10deg)}}
+.scroll-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:1;font-family:var(--mono);font-size:12px;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:8px}
+.scroll-hint i{width:22px;height:34px;border:1.5px solid var(--mute);border-radius:12px;position:relative}
+.scroll-hint i::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--coral);animation:sh 1.6s infinite}
+@keyframes sh{to{transform:translateY(12px);opacity:0}}
+@media(max-width:900px){.scroll-hint{display:none}}
+</style>
+<header class="band hero" id="top">
+<canvas id="rain" aria-hidden="true"></canvas>
+<div class="orb o1"></div><div class="orb o2"></div>
+<div class="scroll-hint" aria-hidden="true"><i></i>scroll</div>
+<div class="wrap hg">
+<div>
+<span class="status"><i></i>Open to SDE roles and freelance projects</span>
+<p class="hi">Hi <span class="hand">👋</span>, my name is</p>
+<h1><span class="gl" data-t="Aakash Anand">Aakash Anand</span></h1>
+<p class="role">I'm a <b id="role"></b><span class="car"></span></p>
+<p class="bio">Computer Science graduate from <strong>IIIT Kottayam</strong> who builds full-stack web products with <strong>React, Node.js and MongoDB</strong>, and cares about how they're engineered underneath: clean APIs, solid data models and code that scales.</p>
+<div class="cta"><a class="btn p" href="#projects">View projects →</a><a class="btn" href="#contact">Let's talk</a></div>
+<div class="soc"><a href="#" id="ghLink">GitHub ↗</a><a href="#" id="liLink">LinkedIn ↗</a><a href="mailto:aakashanand545@gmail.com">aakashanand545@gmail.com</a></div>
+</div>
+<div class="term" id="term">
+<div class="tbar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>aakash@portfolio: ~</span></div>
+<div class="tbody" id="tout"></div>
+<div class="chips" id="chips"></div>
+</div>
+</div>
+</header>
+
+<style>
+.mq{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:18px 0}
+.mq div{display:flex;gap:48px;width:max-content;animation:mq 32s linear infinite}
+.mq span{font-family:var(--mono);font-size:15px;color:var(--mute);white-space:nowrap}
+.mq span::before{content:"◆";color:var(--coral);margin-right:48px;font-size:10px;vertical-align:2px}
+.mq:hover div{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+
+<style>
+.ab{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+@media(max-width:860px){.ab{grid-template-columns:minmax(0,1fr)}}
+.ab p{color:var(--mute);font-size:17px;margin:0 0 16px;max-width:60ch}
+.ab p strong{color:var(--ink);font-weight:500}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;transition:transform .25s,border-color .25s}
+.stat:hover{transform:translateY(-4px);border-color:var(--teal)}
+.stat b{display:block;font-family:var(--head);font-size:clamp(34px,4vw,46px);color:var(--ink);line-height:1}
+.stat b em{font-style:normal;color:var(--coral)}
+.stat span{display:block;color:var(--mute);font-size:14px;margin-top:8px}
+.edu{margin-top:28px;border:1px solid var(--line);border-radius:14px;padding:22px;background:linear-gradient(135deg,rgba(95,212,192,.08),transparent 60%),var(--card);display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.edu .ic{width:52px;height:52px;border-radius:12px;background:var(--teal);color:var(--bg);display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:18px;flex:none}
+.edu h3{font-size:20px}.edu p{margin:4px 0 0;font-size:15px}
+</style>
+<section class="band" id="about"><div class="wrap">
+<p class="kicker">// 01. about me</p>
+<h2>Web developer by what I build.<br>Software engineer by how I build it.</h2>
+<div class="ab" style="margin-top:36px">
+<div>
+<p>I'm a full-stack developer from <strong>Patna, India</strong>. I like taking an idea all the way from a rough sketch to a deployed product: designing the database, writing the APIs, and building an interface people actually enjoy using.</p>
+<p>My internships taught me both sides of shipping software. At <strong>Cognifyz</strong> I built features in a remote team; at <strong>Snowball</strong> I worked directly with clients on requirements, testing and deployment.</p>
+<p>Lately I've been building with the <strong>OpenAI API</strong>, and I keep my fundamentals sharp with data structures, algorithms and core CS.</p>
+<div class="edu"><div class="ic">B.E</div><div><h3>Computer Science, IIIT Kottayam</h3><p>Indian Institute of Information Technology, Kerala · Nov 2022 – May 2026</p></div></div>
+</div>
+<div class="stats">
+<div class="stat"><b>150<em>+</em></b><span>Coding problems solved on LeetCode, CodeChef and GFG</span></div>
+<div class="stat"><b>2</b><span>Internships in web development and project implementation</span></div>
+<div class="stat"><b>50K<em>+</em></b><span>Participants in the NHAI Road Safety Hackathon I was selected from</span></div>
+<div class="stat"><b>5<em>+</em></b><span>Responsive React projects built during frontend training</span></div>
+</div>
+</div>
+</div></section>
+
+<style>
+.alt{background:var(--bg2)}
+.log{position:relative;display:grid;gap:22px;padding-left:34px}
+.log::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--coral),var(--teal))}
+.cm{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 26px;transition:border-color .25s,transform .25s}
+.cm:hover{border-color:var(--coral);transform:translateX(4px)}
+.cm::before{content:"";position:absolute;left:-32px;top:28px;width:16px;height:16px;border-radius:50%;background:var(--bg2);border:3px solid var(--coral)}
+.cm .meta{display:flex;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:13px;color:var(--mute);margin-bottom:10px}
+.cm .meta .h{color:var(--gold)}.cm .meta .br{color:var(--teal);border:1px solid rgba(95,212,192,.35);border-radius:5px;padding:0 8px}
+.cm h3{font-size:clamp(22px,2.6vw,28px)}
+.cm .co{color:var(--coral);font-family:var(--mono);font-size:15px;margin:6px 0 14px}
+.cm ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.cm li{color:var(--mute);padding-left:24px;position:relative;max-width:72ch}
+.cm li::before{content:"+";position:absolute;left:0;color:var(--teal);font-family:var(--mono);font-weight:700}
+.cm .cert{display:inline-block;margin-top:14px;font-family:var(--mono);font-size:14px}
+</style>
+<section class="band alt" id="work"><div class="wrap">
+<p class="kicker">// 02. experience</p>
+<h2>git log --career</h2>
+<p class="sub">Where I've shipped real work with real teams and clients.</p>
+<div class="log" id="log"></div>
+</div></section>
+
+<style>
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s;text-align:left;color:inherit;font:inherit;padding:0}
+.pc:hover{transform:translateY(-8px);border-color:var(--coral);box-shadow:0 24px 60px -24px rgba(255,107,87,.35)}
+.pv{height:200px;position:relative;overflow:hidden;display:grid;place-items:center}
+.pv .scr{width:78%;height:72%;border-radius:10px;background:#0b0d12;border:1px solid rgba(255,255,255,.12);box-shadow:0 20px 40px -10px rgba(0,0,0,.6);padding:12px;display:flex;flex-direction:column;gap:8px;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.pc:hover .scr{transform:scale(1.05) rotate(-1.5deg)}
+.scr .dots{display:flex;gap:5px}.scr .dots i{width:7px;height:7px;border-radius:50%;background:#3a3f50}
+.scr .ln{height:8px;border-radius:4px;background:#262b39}
+.scr .row{display:flex;gap:8px;flex:1}.scr .blk{flex:1;border-radius:6px}
+.pb{padding:24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.pb .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pb .ty{font-family:var(--mono);font-size:13px;color:var(--teal)}
+.pb .smp{font-size:12px;color:var(--mute);border:1px dashed var(--line);border-radius:5px;padding:1px 8px}
+.pb h3{font-size:26px}
+.pb p{margin:0;color:var(--mute)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.tags span{font-family:var(--mono);font-size:12px;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:4px 10px}
+.more{font-family:var(--mono);font-size:14px;color:var(--coral);margin-top:6px}
+.pc:hover .more{color:var(--gold)}
+/* modal */
+dialog{width:min(860px,calc(100% - 24px));max-height:calc(100% - 32px);background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:0;overflow:auto}
+dialog::backdrop{background:rgba(5,6,10,.75);backdrop-filter:blur(4px)}
+dialog[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}}
+.mh{position:relative;padding:32px clamp(20px,4vw,40px) 26px}
+.mh h3{font-size:clamp(30px,4vw,44px);margin:8px 0 10px}
+.mh p{margin:0;color:var(--ink);opacity:.85;max-width:60ch}
+.x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:#fff;font-size:22px;cursor:pointer}
+.mb{padding:28px clamp(20px,4vw,40px) 36px;display:grid;gap:28px}
+.mb h4{font-family:var(--mono);font-size:14px;color:var(--coral);margin:0 0 10px;font-weight:500}
+.mb p{margin:0;color:var(--mute)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+.feat{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.feat li{color:var(--mute);padding-left:22px;position:relative}.feat li::before{content:"→";position:absolute;left:0;color:var(--teal)}
+.arch{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:var(--mono);font-size:13px}
+.arch span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+.arch b{color:var(--coral);font-weight:400}
+.imp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px}
+.imp div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.imp b{font-family:var(--head);font-size:28px;display:block;color:var(--teal)}.imp span{font-size:14px;color:var(--mute)}
+.ml{display:flex;gap:12px;flex-wrap:wrap}
+</style>
+<section class="band" id="projects"><div class="wrap">
+<p class="kicker">// 03. projects</p>
+<h2>Things I've built</h2>
+<p class="sub">Click any project to open its case study: the problem, how it's engineered, and what it does.</p>
+<div class="pg" id="pg"></div>
+<p style="font-size:13px;color:var(--mute);margin-top:18px">Sample projects shown as placeholders; real projects will replace them.</p>
+</div></section>
+<dialog id="dlg"><div id="dc"></div></dialog>
+
+<style>
+.sk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start}
+@media(max-width:900px){.sk{grid-template-columns:minmax(0,1fr)}}
+.code{background:#0b0d12;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.code .tbar span{margin-right:0;text-align:left}
+.code pre{margin:0;padding:20px;font-family:var(--mono);font-size:14px;line-height:1.75;overflow-x:auto}
+.code .n{color:#4b5163;user-select:none;display:inline-block;width:2.2em}
+.sg{display:grid;gap:16px}
+.grp{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.grp h3{font-family:var(--mono);font-size:15px;font-weight:500;color:var(--coral);margin-bottom:14px}
+.grp div{display:flex;flex-wrap:wrap;gap:8px}
+.grp span{font-size:14px;padding:7px 13px;border-radius:8px;background:var(--bg2);border:1px solid var(--line);transition:transform .2s,border-color .2s,color .2s;cursor:default}
+.grp span:hover{transform:translateY(-3px);border-color:var(--teal);color:var(--teal)}
+</style>
+<section class="band alt" id="skills"><div class="wrap">
+<p class="kicker">// 04. skills</p>
+<h2>My toolkit</h2>
+<p class="sub">Full-stack web on top, solid computer science underneath.</p>
+<div class="sk">
+<div class="code"><div class="tbar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>aakash.config.js</span></div><pre id="cfg"></pre></div>
+<div class="sg" id="sg"></div>
+</div>
+</div></section>
+
+<style>
+.ag{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px}
+.ac{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;overflow:hidden;transition:transform .3s,border-color .3s}
+.ac:hover{transform:translateY(-6px);border-color:var(--gold)}
+.ac::after{content:"";position:absolute;width:160px;height:160px;right:-60px;top:-60px;border-radius:50%;background:radial-gradient(circle,rgba(255,209,102,.16),transparent 70%)}
+.ac .big{font-family:var(--head);font-size:40px;line-height:1;color:var(--gold);margin-bottom:14px}
+.ac h3{font-size:19px;margin-bottom:8px;line-height:1.25}
+.ac p{margin:0;color:var(--mute);font-size:15px}
+.ac .ty{font-family:var(--mono);font-size:12px;color:var(--teal);margin-bottom:12px;display:block}
+</style>
+<section class="band" id="achievements"><div class="wrap">
+<p class="kicker">// achievements & certificates</p>
+<h2>Proof of work</h2>
+<p class="sub">Competitions, certifications and problem solving outside the classroom.</p>
+<div class="ag" id="ag"></div>
+</div></section>
+
+<style>
+.ct{position:relative;overflow:hidden;background:linear-gradient(135deg,#1a1216,#0f1117 55%,#0e1716)}
+.ct .wrap{position:relative;z-index:1;text-align:center}
+.ct h2{font-size:clamp(40px,6.4vw,76px);margin:0 auto 18px;max-width:14ch}
+.ct h2 span{background:linear-gradient(90deg,var(--coral),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ct .sub{margin:0 auto 36px}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;max-width:980px;margin:0 auto;text-align:left}
+.cc{display:block;background:rgba(25,29,40,.8);border:1px solid var(--line);border-radius:14px;padding:20px;color:var(--ink);text-decoration:none;transition:transform .25s,border-color .25s}
+.cc:hover{transform:translateY(-4px);border-color:var(--coral)}
+.cc small{display:block;font-family:var(--mono);font-size:13px;color:var(--coral);margin-bottom:6px}
+.cc span{font-weight:500;overflow-wrap:anywhere}
+#copy{margin-top:28px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--teal);color:var(--bg);font-family:var(--mono);font-size:14px;font-weight:700;padding:12px 20px;border-radius:10px;transition:transform .35s cubic-bezier(.2,.7,.2,1);z-index:30}
+.toast.on{transform:translate(-50%,0)}
+footer{border-top:1px solid var(--line);padding:26px max(5vw,16px);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:13px;color:var(--mute)}
+footer b{color:var(--coral);font-weight:400}
+</style>
+<section class="band ct" id="contact"><div class="orb o1"></div><div class="wrap">
+<p class="kicker">// 05. what's next?</p>
+<h2>Let's build <span>something great.</span></h2>
+<p class="sub">Hiring for a software engineering role, or need a website or web app built? My inbox is open, and I usually reply within a day.</p>
+<div class="cg">
+<a class="cc" href="mailto:aakashanand545@gmail.com"><small>email</small><span>aakashanand545@gmail.com</span></a>
+<a class="cc" href="tel:+917488908818"><small>phone</small><span>+91 74889 08818</span></a>
+<a class="cc" href="#" id="liLink2"><small>linkedin</small><span>Connect on LinkedIn ↗</span></a>
+<a class="cc" href="#" id="ghLink2"><small>github</small><span>See my code ↗</span></a>
+</div>
+<button class="btn p" id="copy" type="button">Copy email address</button>
+</div></section>
+<footer><span>Designed and built by <b>Aakash Anand</b> · Patna, India</span><span>© 2026 · made with &lt;/&gt; and chai</span></footer>
+<div class="toast" id="toast">Copied!</div>
+
+<script>
+{
+/* ===== Links: paste your real URLs here ===== */
+const LINKS={github:'https://github.com/Aakash-anand12',linkedin:'https://www.linkedin.com/in/aakashanand545/',resume:'#'};
+const $=id=>document.getElementById(id);
+['ghLink','ghLink2'].forEach(i=>$(i).href=LINKS.github);
+['liLink','liLink2'].forEach(i=>$(i).href=LINKS.linkedin);
+$('resumeBtn').href=LINKS.resume;
+for(const a of document.querySelectorAll('#ghLink,#ghLink2,#liLink,#liLink2')){a.target='_blank';a.rel='noopener'}
+
+const toast=$('toast');let tt;
+const say=m=>{toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2200)};
+$('resumeBtn').addEventListener('click',e=>{if(LINKS.resume==='#'){e.preventDefault();say('Resume link coming soon')}});
+
+/* ===== Typing role ===== */
+const roles=['Full-Stack Developer','Software Engineer','MERN Stack Builder','Problem Solver'];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let ri=0,ci=0,del=false;
+const roleEl=$('role');
+function typeRole(){
+  const w=roles[ri];
+  if(reduce){roleEl.textContent=roles[0];return}
+  ci+=del?-1:1;roleEl.textContent=w.slice(0,ci);
+  let d=del?45:90;
+  if(!del&&ci===w.length){del=true;d=1600}
+  else if(del&&ci===0){del=false;ri=(ri+1)%roles.length;d=300}
+  setTimeout(typeRole,d);
+}
+typeRole();
+
+/* ===== Data ===== */
+const jobs=[
+ {h:'a3f9c21',br:'snowball',d:'Jul 2025 – Dec 2025',r:'Project Implementation Intern',c:'Snowball (Blizzard Innovations Pvt. Ltd.)',p:['Coordinated with clients to gather requirements and ensured smooth deployment of project solutions, improving delivery efficiency.','Resolved technical issues and supported testing, reducing delays and improving overall system performance.']},
+ {h:'7e2b0d4',br:'cognifyz',d:'Jan 2025 – Feb 2025',r:'Web Development Intern',c:'Cognifyz',p:['Improved user engagement on client websites by building a dynamic, responsive image gallery module.','Collaborated in a remote 4-member team using Git and GitHub, with 100% on-time project delivery.'],cert:true}
+];
+const projects=[
+ {n:'Nimbus',ty:'Full-stack · SaaS',t:'A collaborative notes and docs workspace with real-time editing, folders and sharing.',g:['#ff6b57','#ffd166'],b:['#ff6b57','#ffd166','#5fd4c0'],tags:['React','Node.js','MongoDB','Socket.io'],
+  prob:'Teams juggle notes across chats, docs and email, so information gets lost and nobody knows which version is current.',
+  sol:'One workspace where teams write, organise and edit notes together live, with every change saved and shareable by link.',
+  f:['JWT authentication with team workspaces','Real-time collaborative editing over WebSockets','Nested folders, tags and full-text search','Share links with view or edit permissions'],
+  a:['React client','REST + WebSocket API','Node / Express','MongoDB'],
+  m:[['<200ms','Sync latency'],['4','User roles'],['100%','Responsive']]},
+ {n:'PulseBoard',ty:'Dashboard · Analytics',t:'An analytics dashboard that turns raw sales data into live charts, KPIs and exportable reports.',g:['#5fd4c0','#3a7bd5'],b:['#5fd4c0','#3a7bd5','#ffd166'],tags:['React','Express','Chart.js','REST API'],
+  prob:'Small business owners have their sales data in spreadsheets but can\'t quickly see trends, best sellers or slow months.',
+  sol:'Upload a CSV or connect an API and get an interactive dashboard with filters, comparisons and clean reports.',
+  f:['CSV upload with validation and parsing','Interactive charts with date and category filters','KPI cards with period-over-period change','Role-based access for owners and staff'],
+  a:['React + Chart.js','REST API','Express server','Data processing layer'],
+  m:[['10k+','Rows handled'],['8','Chart types'],['1-click','Report export']]},
+ {n:'Converse AI',ty:'AI · Web app',t:'An AI study assistant that answers questions, summarises notes and generates quizzes from any topic.',g:['#a77bff','#ff6b57'],b:['#a77bff','#ff6b57','#5fd4c0'],tags:['React','Node.js','OpenAI API','Tailwind'],
+  prob:'Students spend hours rereading long notes and struggle to test themselves on what they actually remember.',
+  sol:'Paste notes or pick a topic, and the assistant explains, summarises and quizzes you, with conversation history kept per subject.',
+  f:['Streaming chat responses from the OpenAI API','Note summariser with adjustable length','Auto-generated multiple-choice quizzes','Prompt templates and rate limiting on the server'],
+  a:['React chat UI','Express API','Prompt layer','OpenAI API'],
+  m:[['3','Study modes'],['Live','Streaming replies'],['Secure','Server-side keys']]}
+];
+const skills=[
+ {h:'// frontend',i:['React.js','JavaScript','HTML5','CSS3','Tailwind CSS']},
+ {h:'// backend',i:['Node.js','Express.js','REST APIs','MongoDB','SQL']},
+ {h:'// languages',i:['C/C++','Python','JavaScript','SQL']},
+ {h:'// core cs',i:['Data Structures & Algorithms','OOP','DBMS','Operating Systems','Computer Networks']},
+ {h:'// ai & data',i:['OpenAI API','Prompt Engineering','Pandas','NumPy','Data Analysis']},
+ {h:'// tools',i:['Git','GitHub','Problem Solving','Teamwork']}
+];
+const ach=[
+ {big:'50K+',ty:'hackathon',h:'National Road Safety Hackathon 2025',p:'Selected from 50,000+ participants in the hackathon run by NHAI and HOAI.'},
+ {big:'IITM',ty:'competition',h:'The Big Biz Theory, IIT Madras',p:'Selected participant in this national-level business and strategy competition.'},
+ {big:'150+',ty:'problem solving',h:'Coding problems solved',p:'Across LeetCode, CodeChef and GeeksforGeeks, covering core data structures and algorithms.'},
+ {big:'5+',ty:'certificate',h:'Frontend Development, WsCube Tech',p:'Completed the course and built 5+ responsive React projects along the way.'}
+];
+
+/* ===== Render ===== */
+$('mq').innerHTML=[...Array(2)].map(()=>['React','Node.js','Express','MongoDB','JavaScript','Tailwind CSS','OpenAI API','Python','C++','SQL','Git','REST APIs'].map(s=>`<span>${s}</span>`).join('')).join('');
+$('log').innerHTML=jobs.map(j=>`<article class="cm"><div class="meta"><span class="h">commit ${j.h}</span><span class="br">${j.br}</span><span>${j.d}</span></div><h3>${j.r}</h3><p class="co">@ ${j.c}</p><ul>${j.p.map(x=>`<li>${x}</li>`).join('')}</ul>${j.cert?'<a class="cert" href="#">View certificate ↗</a>':''}</article>`).join('');
+const prev=p=>`<div class="pv" style="background:linear-gradient(135deg,${p.g[0]},${p.g[1]})"><div class="scr"><div class="dots"><i></i><i></i><i></i></div><div class="ln" style="width:45%;background:${p.b[0]}"></div><div class="row"><div class="blk" style="background:${p.b[0]}33"></div><div class="blk" style="background:${p.b[1]}33"></div></div><div class="row"><div class="blk" style="background:${p.b[2]}33;flex:2"></div><div class="blk" style="background:${p.b[0]}22"></div></div></div></div>`;
+$('pg').innerHTML=projects.map((p,i)=>`<button class="pc" type="button" data-i="${i}">${prev(p)}<div class="pb"><div class="top"><span class="ty">${p.ty}</span><span class="smp">sample</span></div><h3>${p.n}</h3><p>${p.t}</p><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div><span class="more">Read case study →</span></div></button>`).join('');
+$('sg').innerHTML=skills.map(g=>`<div class="grp"><h3>${g.h}</h3><div>${g.i.map(s=>`<span>${s}</span>`).join('')}</div></div>`).join('');
+$('ag').innerHTML=ach.map(a=>`<div class="ac"><div class="big">${a.big}</div><span class="ty">${a.ty}</span><h3>${a.h}</h3><p>${a.p}</p></div>`).join('');
+const cfgLines=[
+ '<span class="c1">const</span> <span class="c3">aakash</span> = {',
+ '  role: <span class="c2">"Full-Stack Software Engineer"</span>,',
+ '  location: <span class="c2">"Patna, India"</span>,',
+ '  stack: [<span class="c2">"MongoDB"</span>, <span class="c2">"Express"</span>, <span class="c2">"React"</span>, <span class="c2">"Node"</span>],',
+ '  languages: [<span class="c2">"C++"</span>, <span class="c2">"Python"</span>, <span class="c2">"JS"</span>, <span class="c2">"SQL"</span>],',
+ '  learning: <span class="c2">"System Design"</span>,',
+ '  openTo: [<span class="c2">"SDE roles"</span>, <span class="c2">"Freelance"</span>],',
+ '  coffee: <span class="c1">false</span>, <span class="c4">// chai only</span>',
+ '};',
+ '',
+ '<span class="c1">export default</span> aakash;'
+];
+$('cfg').innerHTML=cfgLines.map((l,i)=>`<span class="n">${i+1}</span>${l}`).join('\n');
+
+/* ===== Case study modal ===== */
+const dlg=$('dlg'),dc=$('dc');
+function openP(i){
+  const p=projects[i];
+  dc.innerHTML=`<div class="mh" style="background:linear-gradient(135deg,${p.g[0]}cc,${p.g[1]}88)"><button class="x" type="button" aria-label="Close">×</button><span style="font-family:var(--mono);font-size:13px;color:#fff">case study · ${p.ty} · sample</span><h3>${p.n}</h3><p>${p.t}</p></div>
+  <div class="mb">
+   <div class="two"><div><h4>// the problem</h4><p>${p.prob}</p></div><div><h4>// the solution</h4><p>${p.sol}</p></div></div>
+   <div><h4>// key features</h4><ul class="feat">${p.f.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+   <div><h4>// architecture</h4><div class="arch">${p.a.map(x=>`<span>${x}</span>`).join('<b>→</b>')}</div></div>
+   <div><h4>// highlights</h4><div class="imp">${p.m.map(m=>`<div><b>${m[0]}</b><span>${m[1]}</span></div>`).join('')}</div></div>
+   <div><h4>// tech stack</h4><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div></div>
+   <div class="ml"><a class="btn p" href="#" data-soon>Live demo ↗</a><a class="btn" href="#" data-soon>Source code ↗</a></div>
+  </div>`;
+  dlg.showModal();
+}
+$('pg').addEventListener('click',e=>{const c=e.target.closest('.pc');if(c)openP(+c.dataset.i)});
+dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('.x'))dlg.close();if(e.target.closest('[data-soon]')){e.preventDefault();say('Links coming soon')}});
+
+/* ===== Interactive terminal ===== */
+const out=$('tout');
+const P='<span class="pr">aakash<b>@</b>portfolio:~$</span> ';
+const cmds={
+ help:()=>['<span class="c3">Available commands:</span>','  <span class="c2">about</span>       who I am','  <span class="c2">skills</span>      my tech stack','  <span class="c2">experience</span>  where I\'ve worked','  <span class="c2">projects</span>    things I\'ve built','  <span class="c2">achievements</span> wins and certificates','  <span class="c2">contact</span>     how to reach me','  <span class="c2">resume</span>      get my resume','  <span class="c2">clear</span>       clear the screen','<span class="c4">Tip: try </span><span class="c1">sudo hire aakash</span>'],
+ about:()=>['<span class="c1">Aakash Anand</span> · Full-Stack Software Engineer','B.E. Computer Science, IIIT Kottayam (2022–2026)','Based in Patna, India. I build web products end to end,','from database design to polished UI.'],
+ whoami:()=>cmds.about(),
+ skills:()=>skills.map(g=>`<span class="c3">${g.h.replace('// ','')}</span>: ${g.i.join(', ')}`),
+ experience:()=>jobs.flatMap(j=>[`<span class="c3">${j.d}</span>  <span class="c1">${j.r}</span>`,`             @ ${j.c}`]),
+ projects:()=>[...projects.map((p,i)=>`<span class="c2">[${i+1}]</span> <span class="c1">${p.n}</span> · ${p.t}`),'<span class="c4">Type </span><span class="c2">open 1</span><span class="c4">, </span><span class="c2">open 2</span><span class="c4"> or </span><span class="c2">open 3</span><span class="c4"> to read a case study.</span>'],
+ achievements:()=>ach.map(a=>`<span class="c3">★</span> ${a.h}`),
+ contact:()=>['<span class="c3">email</span>    aakashanand545@gmail.com','<span class="c3">phone</span>    +91 74889 08818','<span class="c3">location</span> Patna, India'],
+ resume:()=>{if(LINKS.resume!=='#')window.open(LINKS.resume,'_blank');return['<span class="c2">Fetching resume.pdf…</span>',LINKS.resume==='#'?'<span class="c4">Resume link coming soon. Email me for a copy.</span>':'Opened in a new tab.']},
+ sudo:a=>a.join(' ')==='hire aakash'?['<span class="c2">[sudo] password for recruiter: ********</span>','<span class="c1">✓ Access granted.</span> Excellent decision.','Redirecting you to contact…']:['<span class="c1">Permission denied.</span> Try: sudo hire aakash'],
+ ls:()=>['<span class="c2">about.md  experience/  projects/  skills.json  resume.pdf</span>'],
+ date:()=>[new Date().toString()],
+ echo:a=>[a.join(' ').replace(/[<>&]/g,'')],
+};
+const line=h=>{const p=document.createElement('p');p.innerHTML=h;out.insertBefore(p,inRow);out.scrollTop=out.scrollHeight};
+const inRow=document.createElement('div');inRow.className='tin';inRow.innerHTML=P+'<input id="tin" aria-label="Terminal command" autocomplete="off" spellcheck="false">';
+out.appendChild(inRow);
+const inp=$('tin');const hist=[];let hi=0;
+function run(raw){
+  const v=raw.trim();line(P+v.replace(/[<>&]/g,''));
+  if(!v)return;hist.push(v);hi=hist.length;
+  const [c,...a]=v.split(/\s+/);const k=c.toLowerCase();
+  if(k==='clear'){[...out.querySelectorAll('p')].forEach(p=>p.remove());return}
+  if(k==='open'&&projects[+a[0]-1]){line('<span class="c2">Opening case study…</span>');setTimeout(()=>openP(+a[0]-1),350);return}
+  if(cmds[k]){cmds[k](a).forEach(line);if(k==='sudo'&&a.join(' ')==='hire aakash')setTimeout(()=>$('contact').scrollIntoView(),1300)}
+  else line(`<span class="c1">command not found:</span> ${k.replace(/[<>&]/g,'')}. Type <span class="c2">help</span>`);
+  line('');
+}
+inp.addEventListener('keydown',e=>{
+  if(e.key==='Enter'){run(inp.value);inp.value=''}
+  else if(e.key==='ArrowUp'){if(hi>0){hi--;inp.value=hist[hi]}e.preventDefault()}
+  else if(e.key==='ArrowDown'){if(hi<hist.length-1){hi++;inp.value=hist[hi]}else{hi=hist.length;inp.value=''}e.preventDefault()}
+  else if(e.key==='Tab'){e.preventDefault();const m=Object.keys(cmds).find(c=>c.startsWith(inp.value.toLowerCase())&&inp.value);if(m)inp.value=m}
+});
+out.addEventListener('click',()=>{if(!getSelection().toString())inp.focus({preventScroll:true})});
+$('chips').innerHTML=['help','about','skills','projects','experience','contact'].map(c=>`<button type="button" data-c="${c}">${c}</button>`).join('');
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)run(b.dataset.c)});
+
+// boot sequence
+const boot=[
+ '<span class="c4">Last login: '+new Date().toDateString()+' on ttys001</span>',
+ P+'whoami',
+ ...cmds.about(),
+ '',
+ '<span class="c4">Type </span><span class="c2">help</span><span class="c4"> to explore, or tap a command below.</span>',
+ ''
+];
+if(reduce)boot.forEach(line);
+else boot.forEach((l,i)=>setTimeout(()=>line(l),300+i*260));
+
+/* ===== Hero spotlight + terminal tilt ===== */
+const hero=$('top'),term=$('term');
+const fine=matchMedia('(pointer:fine)').matches;
+if(fine&&!reduce){
+  hero.addEventListener('pointermove',e=>{
+    const r=hero.getBoundingClientRect();
+    hero.style.setProperty('--mx',(e.clientX-r.left)+'px');hero.style.setProperty('--my',(e.clientY-r.top)+'px');
+    const t=term.getBoundingClientRect();
+    const x=(e.clientX-t.left)/t.width-.5,y=(e.clientY-t.top)/t.height-.5;
+    term.style.transform=`perspective(1200px) rotateY(${x*5}deg) rotateX(${-y*5}deg)`;
+  });
+  hero.addEventListener('pointerleave',()=>{term.style.transform=''});
+}
+
+/* ===== Scroll progress + active nav ===== */
+const prog=$('prog'),navs=[...document.querySelectorAll('nav .nl a[href^="#"]:not(.rbtn)')];
+const secs=navs.map(a=>document.querySelector(a.getAttribute('href')));
+function onScroll(){
+  const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100||0)+'%';
+  let cur=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<120)cur=i});
+  navs.forEach((a,i)=>a.classList.toggle('on',i===cur));
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* ===== Boot screen ===== */
+{
+  const bootEl=$('boot'),bar=$('bbar'),pct=$('bpct'),bl=$('bl1');
+  const steps=['> loading modules…','> compiling projects…','> starting dev server…','> ready on localhost:3000 ✓'];
+  if(reduce){bootEl.classList.add('done')}
+  else{let p=0;const iv=setInterval(()=>{p=Math.min(100,p+Math.random()*22+8);bar.style.width=p+'%';pct.textContent=Math.round(p)+'%';bl.textContent=steps[Math.min(3,Math.floor(p/26))];if(p>=100){clearInterval(iv);setTimeout(()=>bootEl.classList.add('done'),250)}},140)}
+  setTimeout(()=>bootEl.classList.add('done'),3000);
+}
+
+/* ===== Code rain ===== */
+{
+  const cv=$('rain'),cx=cv.getContext('2d');const chars='01{}<>/=;()[]constletasyncawaitreactnode';
+  let cols=[],W=0,H=0,last=0;const fs=15;
+  const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=hero.clientWidth;H=hero.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);cols=Array.from({length:Math.ceil(W/22)},()=>Math.random()*-H/fs)};
+  const rainObs=new ResizeObserver(size);rainObs.observe(hero);
+  const draw=t=>{
+    requestAnimationFrame(draw);if(t-last<55)return;last=t;
+    cx.fillStyle='rgba(15,17,23,.18)';cx.fillRect(0,0,W,H);cx.font=fs+'px JetBrains Mono, monospace';
+    cols.forEach((y,i)=>{const ch=chars[Math.floor(Math.random()*chars.length)];cx.fillStyle=Math.random()>.96?'#ff6b57':'rgba(95,212,192,.55)';cx.fillText(ch,i*22,y*fs);cols[i]=y*fs>H&&Math.random()>.975?0:y+1});
+  };
+  if(!reduce)requestAnimationFrame(draw);
+}
+
+/* ===== Custom cursor + magnetic buttons ===== */
+if(fine&&!reduce){
+  const cur=$('cur'),ring=$('ring');let mx=0,my=0,rx=0,ry=0;
+  addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;cur.style.transform=`translate(${mx}px,${my}px)`;document.body.classList.add('cm-on')});
+  document.addEventListener('pointerleave',()=>document.body.classList.remove('cm-on'));
+  const loop=()=>{rx+=(mx-rx)*.18;ry+=(my-ry)*.18;ring.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(loop)};loop();
+  document.addEventListener('pointerover',e=>ring.classList.toggle('big',!!e.target.closest('a,button,input,.pc')));
+  for(const b of document.querySelectorAll('.btn,.rbtn')){
+    b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});
+    b.addEventListener('pointerleave',()=>b.style.transform='');
+  }
+  /* 3D tilt + shine on project cards */
+  for(const c of document.querySelectorAll('.pc')){
+    c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      c.style.transform=`perspective(900px) rotateY(${(x-.5)*10}deg) rotateX(${(.5-y)*10}deg) translateY(-8px)`;
+      c.style.backgroundImage=`radial-gradient(400px circle at ${x*100}% ${y*100}%,rgba(255,255,255,.07),transparent 50%)`});
+    c.addEventListener('pointerleave',()=>{c.style.transform='';c.style.backgroundImage=''});
+  }
+}
+
+/* ===== Scroll reveal, counters, heading scramble ===== */
+{
+  const revealEls=document.querySelectorAll('.kicker,.band h2,.sub,.stat,.edu,.cm,.pc,.grp,.code,.ac,.cc');
+  revealEls.forEach(el=>{if(el.getBoundingClientRect().top>innerHeight)el.classList.add('rv')});
+  document.querySelectorAll('.pg,.ag,.stats,.sg,.cg,.log').forEach(g=>[...g.children].forEach((c,i)=>c.style.transitionDelay=(i*0.09)+'s'));
+  const count=el=>{const em=el.querySelector('em');const tx=el.firstChild.textContent;const m=tx.match(/(\d+)(K?)/);if(!m)return;const end=+m[1],suf=m[2];const t0=performance.now();
+    const st=t=>{const k=Math.min(1,(t-t0)/1400),v=Math.round(end*(1-(1-k)**3));el.firstChild.textContent=v+suf;if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
+  const glyph='!<>-_\\/[]{}=+*^?#';
+  const scramble=el=>{const fin=el.dataset.f||(el.dataset.f=el.innerHTML);if(fin.includes('<br>')||fin.includes('<span'))return;let f=0;const tot=18;
+    const st=()=>{el.textContent=fin.split('').map((ch,i)=>ch===' '?' ':i<fin.length*f/tot?ch:glyph[Math.floor(Math.random()*glyph.length)]).join('');if(++f<=tot)setTimeout(st,35);else el.textContent=fin};st()};
+  const revObs=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');
+    if(!reduce&&el.matches('.stat'))count(el.querySelector('b'));
+    if(!reduce&&el.matches('.band h2'))scramble(el);
+    revObs.unobserve(el)}),{threshold:.15});
+  revealEls.forEach(el=>revObs.observe(el));
+}
+
+/* ===== Copy email ===== */
+$('copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText('aakashanand545@gmail.com');say('Email copied!')}
+  catch{say('aakashanand545@gmail.com')}
+});
+}
+</script>
+</body>
+</html>
